@@ -1,0 +1,71 @@
+{
+  "bsonType": "object",
+  "required": ["_openid", "nickname", "hunger", "clean", "happy", "level", "coins", "lastUpdateTime", "subscribeCount", "status"],
+  "permission": {
+    "read": "doc._openid == auth.uid",
+    "create": "doc._openid == auth.uid",
+    "update": "doc._openid == auth.uid",
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID（用户 ID），系统自动生成"
+    },
+    "_openid": {
+      "bsonType": "string",
+      "description": "用户唯一标识"
+    },
+    "nickname": {
+      "bsonType": "string",
+      "description": "宠物昵称",
+      "maxLength": 10
+    },
+    "hunger": {
+      "bsonType": "int",
+      "description": "饥饿值 [0-100]",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "clean": {
+      "bsonType": "int",
+      "description": "清洁值 [0-100]",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "happy": {
+      "bsonType": "int",
+      "description": "心情值 [0-100]",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "level": {
+      "bsonType": "int",
+      "description": "等级",
+      "minimum": 1
+    },
+    "exp": {
+      "bsonType": "int",
+      "description": "经验值",
+      "minimum": 0
+    },
+    "coins": {
+      "bsonType": "int",
+      "description": "金币",
+      "minimum": 0
+    },
+    "lastUpdateTime": {
+      "bsonType": "timestamp",
+      "description": "最后更新时间"
+    },
+    "subscribeCount": {
+      "bsonType": "int",
+      "description": "剩余可用订阅消息次数",
+      "minimum": 0
+    },
+    "status": {
+      "bsonType": "string",
+      "description": "宠物状态",
+      "enum": ["alive", "sick", "sleeping"]
+    }
+  }
+}

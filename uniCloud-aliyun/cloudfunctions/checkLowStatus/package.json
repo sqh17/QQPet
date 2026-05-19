@@ -1,0 +1,7 @@
+{
+  "name": "check-low-status",
+  "version": "1.0.0",
+  "description": "定时检查宠物低状态并发送订阅消息",
+  "main": "index.js",
+  "dependencies": {}
+}
